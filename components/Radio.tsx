@@ -31,12 +31,17 @@ export default function Radio() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [track, setTrack] = useState<TrackInfo | null>(null);
+  const [volume, setVolume] = useState(0.8);
 
   useEffect(() => {
     fetchNowPlaying().then(setTrack);
     const id = setInterval(() => fetchNowPlaying().then(setTrack), POLL_INTERVAL);
     return () => clearInterval(id);
   }, []);
+
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.volume = volume;
+  }, [volume]);
 
   const toggle = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -50,6 +55,10 @@ export default function Radio() {
       audio.play().catch(() => {});
       setPlaying(true);
     }
+  };
+
+  const handleVolume = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setVolume(parseFloat(e.target.value));
   };
 
   const scrollToPortada = () => {
@@ -107,6 +116,23 @@ export default function Radio() {
             />
           )}
         </button>
+
+        {/* Volume */}
+        <div className="py-3 flex items-center justify-center" onClick={(e) => e.stopPropagation()}>
+          <input
+            type="range"
+            min={0}
+            max={1}
+            step={0.01}
+            value={volume}
+            onChange={handleVolume}
+            className="volume-slider"
+            style={{
+              background: `linear-gradient(to right, #9A8B4F ${volume * 100}%, rgba(154,139,79,0.3) ${volume * 100}%)`,
+            }}
+            aria-label="Volumen"
+          />
+        </div>
 
         {/* Track info */}
         <div className="text-center min-h-[2rem] flex flex-col items-center justify-center gap-1">

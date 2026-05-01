@@ -26,6 +26,54 @@ html {
   border-radius: 2px;
 }
 
+/* Volume slider */
+.volume-slider {
+  width: 120px;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+input[type="range"]::-webkit-slider-container {
+  display: flex;
+  align-items: center;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 1px;
+  background: transparent;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9A8B4F;
+  margin-top: -3.5px;
+}
+
+input[type="range"]::-moz-range-track {
+  height: 1px;
+  background: transparent;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9A8B4F;
+  border: none;
+}
+
 @layer components {
   .nav-link {
     @apply text-muted hover:text-text transition-colors duration-200 text-sm tracking-widest uppercase font-sans;
